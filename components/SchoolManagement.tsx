@@ -165,7 +165,7 @@ const SchoolManagement = () => {
             const response = await apiFetch(`/schools/${schoolId}/edit/`, {
                 method: "PATCH",
                 body: JSON.stringify(data),
-            });
+            }, schoolId);
 
             if (response.ok) {
                 const responseData = await response.json();
@@ -202,7 +202,7 @@ const SchoolManagement = () => {
         try {
             const response = await apiFetch(`/schools/${schoolId}/delete/`, {
                 method: "DELETE",
-            });
+            }, schoolId);
 
             if (response.ok) {
                 const responseData = await response.json();
